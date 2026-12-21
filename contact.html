@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | KYJ House Limited</title>
+<meta name="description" content="KYJ House Limited is a UK tech company building apps that open doors for people. Home of UniCollab and Thryft-in.">
+<meta property="og:title" content="KYJ House Limited">
+<meta property="og:description" content="A UK tech company building apps that open doors for people. Home of UniCollab and Thryft-in.">
+<meta property="og:image" content="https://kyjhouse.com/assets/kyj-icon.png">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="index.html" aria-label="KYJ House home"><img src="assets/kyj-dark.png" alt="KYJ House"></a>
+    <nav>
+      <a href="unicollab.html">UniCollab</a>
+      <a href="thryft-in.html">Thryft-in</a>
+      <a href="founder.html">Founder</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="ct-hero">
+    <div class="eyebrow">CONTACT US</div>
+    <h1>Want to know more about KYJ House?</h1>
+    <p>For investment, partnerships or press, get in touch and we'll get back to you.</p>
+  </section>
+
+  <section class="ct-body">
+    <div class="ct-media">
+      <div class="ct-kyj"><img src="assets/kyj-dark.png" alt="KYJ House"></div>
+      <div class="ct-apps">
+        <a class="tile-uc" href="unicollab.html"><img src="assets/unicollab-dark-bg.png" alt="UniCollab"></a>
+        <a class="tile-th" href="thryft-in.html"><img src="assets/thryftin-stacked-white.png" alt="Thryft-in"></a>
+      </div>
+    </div>
+    <div>
+      <form class="ct-form" id="ct-form">
+        <label><span>Your name <i>*</i></span><input name="name" required autocomplete="name"></label>
+        <label><span>Subject <i>*</i></span><input name="subject_line" required></label>
+        <label><span>Your email <i>*</i></span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span>I am a <i>*</i></span><select name="who" required><option value="" disabled selected>Select an option</option><option>Investor</option><option>University</option><option>Partner or employer</option><option>Press</option><option>Other</option></select></label>
+        <label><span>Your message <i>*</i></span><textarea name="message" rows="6" required></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="ct-hp" aria-hidden="true">
+        <p class="ct-err" id="ct-err" hidden></p>
+        <button type="submit" class="ct-submit" id="ct-btn">Submit</button>
+      </form>
+      <div class="ct-sent" id="ct-sent" hidden>Thank you, your message has been sent. We'll get back to you soon.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var f = document.getElementById('ct-form'), btn = document.getElementById('ct-btn'), err = document.getElementById('ct-err');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (f._honey.value) return;
+    btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
+    var who = f.who.value;
+    fetch('https://formsubmit.co/ajax/kinyjohnston@kyjhouse.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: '[KYJ House · ' + who + '] ' + f.subject_line.value,
+        _replyto: f.email.value,
+        _template: 'table',
+        _captcha: 'false',
+        Name: f.name.value, Email: f.email.value, 'I am a': who, Subject: f.subject_line.value, Message: f.message.value
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && (d.success === true || d.success === 'true')) { f.hidden = true; document.getElementById('ct-sent').hidden = false; }
+      else throw new Error('fail');
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'Submit';
+      err.textContent = 'Sorry, your message could not be sent. Please email kinyjohnston@kyjhouse.com instead.'; err.hidden = false;
+    });
+  });
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="assets/kyj-dark.png" alt="KYJ House">
+      <div class="foot-links">
+        <div>
+          <h5>Our brands</h5>
+          <a href="unicollab.html">UniCollab</a>
+          <a href="thryft-in.html">Thryft-in</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="index.html">Home</a>
+          <a href="founder.html">Founder</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <p class="legal">© 2026 KYJ House Limited · Registered in England and Wales · Company number 17523803 · Registered office: 38 Collingwood Street, Newcastle upon Tyne, NE1 1JF, United Kingdom. UniCollab and Thryft-in are trading names of KYJ House Limited.</p>
+  </div>
+</footer>
+
+</body>
+</html>

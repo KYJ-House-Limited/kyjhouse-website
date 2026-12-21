@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiny Johnston, Founder | KYJ House Limited</title>
+<meta name="description" content="KYJ House Limited is a UK tech company building apps that open doors for people. Home of UniCollab and Thryft-in.">
+<meta property="og:title" content="KYJ House Limited">
+<meta property="og:description" content="A UK tech company building apps that open doors for people. Home of UniCollab and Thryft-in.">
+<meta property="og:image" content="https://kyjhouse.com/assets/kyj-icon.png">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="index.html" aria-label="KYJ House home"><img src="assets/kyj-dark.png" alt="KYJ House"></a>
+    <nav>
+      <a href="unicollab.html">UniCollab</a>
+      <a href="thryft-in.html">Thryft-in</a>
+      <a href="founder.html" aria-current="page">Founder</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="fp">
+  <div class="wrap fp-grid" id="fp-grid">
+    <div class="fp-text">
+      <div class="eyebrow">The founder</div>
+      <h1>Every KYJ House brand started with a problem she lived through.</h1>
+      <p class="fp-lead">Kiny Johnston has a degree in Fashion Design and spent 15 years in the fashion industry in the UK and Singapore, as a fashion buyer, a freelance graphic designer and co-founder of a sunglasses brand. She founded KYJ House Limited in 2026.</p>
+      <div class="fp-why">
+        <div class="fp-card">
+          <b>Why Thryft-in</b>
+          <p>Buying and selling pre-loved fashion, Kiny was scammed many times, as a buyer and as a seller, and ended up losing a lot. Reselling communities were full of people with the same story, so she built a marketplace that protects both sides.</p>
+          <a href="thryft-in.html">See Thryft-in →</a>
+        </div>
+        <div class="fp-card">
+          <b>Why UniCollab</b>
+          <p>Back at Northumbria University as a mature student, she saw how many talented students couldn't get the experience employers ask for. With no tech background, she taught herself React Native and built UniCollab.</p>
+          <a href="unicollab.html">See UniCollab →</a>
+        </div>
+      </div>
+    </div>
+    <figure class="photo-col">
+      <img src="assets/founder.jpg" alt="Kiny Johnston, founder and CEO of KYJ House Limited">
+      <figcaption class="cap">
+        <div><b>Kiny Johnston</b><span>Founder and CEO</span></div>
+        <button class="vita-btn" type="button" onclick="document.getElementById('vita').showModal()">+ Vita</button>
+      </figcaption>
+    </figure>
+  </div>
+</main>
+
+<dialog class="vita" id="vita" aria-label="Kiny Johnston, background" onclick="if (event.target === this) this.close()">
+  <button class="vita-x" type="button" aria-label="Close" onclick="document.getElementById('vita').close()">×</button>
+  <div class="vita-head">
+    <img src="assets/founder.jpg" alt="">
+    <div><b>Kiny Johnston</b><span>Founder and CEO, KYJ House Limited</span></div>
+  </div>
+  <div class="vita-body">
+    <p>Kiny has a degree in Fashion Design and has spent her career turning ideas into products people can buy. She went back to study Business and Marketing at Northumbria University as a mature student, adding business and marketing to a creative career, and founded KYJ House Limited in 2026.</p>
+    <h4>Experience</h4>
+    <ul class="exp">
+      <li><b>Founder and CEO</b><span>KYJ House Limited (UniCollab, Thryft-in) · 2026 to now</span>
+        <ul><li>Founded the company and built UniCollab, now live on the App Store for UK students.</li><li>Building Thryft-in, a fashion resale marketplace that protects buyers and sellers.</li></ul></li>
+      <li><b>Co-founder and Creative Director</b><span>Sunglasses brand</span>
+        <ul><li>Designed the collection from first sketches through to final samples.</li><li>Wrote the technical packs that manufacturers produced from: measurements, materials, finishes and construction details.</li><li>Sourced and negotiated with manufacturers on price, minimum order quantities, quality and lead times.</li><li>Organised shipping and logistics to get stock from the factory to customers.</li><li>Set up the business structure for the brand.</li><li>Built the brand website herself in HTML, and grew its presence online.</li><li>Led the creative vision across the brand and its campaigns, from the first concept to final execution.</li></ul></li>
+      <li><b>Fashion Buyer</b><span>Retail</span>
+        <ul><li>Forecast trends to decide what customers would want next season.</li><li>Managed buying budgets and chose the ranges most likely to sell.</li><li>Balanced creative judgement with sales and margin, so every product had to earn its place.</li></ul></li>
+      <li><b>Freelance Graphic Designer</b><span>Multiple brands</span>
+        <ul><li>Created brand identities and logos.</li><li>Designed packaging, print materials and digital assets.</li><li>Worked directly with clients from brief to final delivery, often on several projects at once.</li></ul></li>
+    </ul>
+    <h4>Skills</h4>
+    <div class="skills"><span>Product design and development</span><span>Writing tech packs and specifications</span><span>Negotiating with manufacturers and suppliers</span><span>Shipping, logistics and supply chain</span><span>Setting up a business structure</span><span>Brand building and online presence</span><span>Creative direction across whole campaigns</span><span>Trend forecasting and buying</span><span>Budget management</span><span>Graphic design: logos, packaging, print and digital</span><span>Website building with HTML</span><span>Building a mobile app with React Native</span><span>Marketing</span></div>
+  </div>
+</dialog>
+<script>
+(function () {
+  var g = document.getElementById('fp-grid'), head = document.querySelector('header');
+  function fit() {
+    g.style.zoom = 1;
+    if (window.innerWidth <= 860) return;
+    var room = window.innerHeight - head.offsetHeight - 24, need = g.offsetHeight;
+    if (need > room) g.style.zoom = (room / need).toFixed(3);
+  }
+  window.addEventListener('resize', fit); window.addEventListener('load', fit); fit();
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="assets/kyj-dark.png" alt="KYJ House">
+      <div class="foot-links">
+        <div>
+          <h5>Our brands</h5>
+          <a href="unicollab.html">UniCollab</a>
+          <a href="thryft-in.html">Thryft-in</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="index.html">Home</a>
+          <a href="founder.html">Founder</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+    <p class="legal">© 2026 KYJ House Limited · Registered in England and Wales · Company number 17523803 · Registered office: 38 Collingwood Street, Newcastle upon Tyne, NE1 1JF, United Kingdom. UniCollab and Thryft-in are trading names of KYJ House Limited.</p>
+  </div>
+</footer>
+
+</body>
+</html>
