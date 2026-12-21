@@ -496,3 +496,5 @@
   .fp .photo-col { position: static; margin: 0; }
   .fp .photo-col img { max-height: 62vh; width: auto; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   @media (max-width: 860px) { .fp { min-height: 0; } .fp-grid { grid-template-columns: 1fr; gap: 28px; } .fp-why { grid-template-columns: 1fr; } .fp .photo-col { order: -1; max-width: 360px; } .fp .photo-col img { max-height: none; width: 100%; } }
+  .opt { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: #f4f4f4; color: #111; padding: 3px 8px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+  .slide .plan .opt { background: #f4f4f4; }
