@@ -65,13 +65,13 @@
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (f.website.value) return;
-    btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
+    btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true; document.getElementById('ct-sent').hidden = true;
     fetch('https://vqkhzpydmltzwtanvrkp.supabase.co/functions/v1/kyj-contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: f.name.value, email: f.email.value, who: f.who.value, subject: f.subject_line.value, message: f.message.value, website: f.website.value })
     }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.success) { f.hidden = true; document.getElementById('ct-sent').hidden = false; }
+      if (d && d.success) { f.reset(); btn.disabled = false; btn.textContent = 'Submit'; var ok = document.getElementById('ct-sent'); ok.hidden = false; clearTimeout(window._ctT); window._ctT = setTimeout(function () { ok.hidden = true; }, 10000); }
       else throw new Error((d && d.error) || 'fail');
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'Submit';
