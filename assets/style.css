@@ -502,3 +502,11 @@
   .ct-sent { margin-top: 28px; }
   .ct-err { margin-top: 4px; }
   .th-appicon { width: 96px; height: 96px; display: block; margin-bottom: 18px; }
+  /* Thryft-in app icon (soft-edged T) wherever Thryft-in appears */
+  .app-row.th .app-tile.th-icon-tile { background: #fff; padding: 14px; }
+  .app-row.th .app-tile.th-icon-tile img { width: 100%; max-width: 104px; max-height: none; height: auto; }
+  .ct-media .ct-apps a.tile-th.th-icon { background: transparent; padding: 0 !important; width: 96px; height: 96px; }
+  .ct-media .ct-apps a.tile-th.th-icon img { max-height: none !important; width: 96px; height: 96px; }
+  .ct-media .ct-apps a.tile-uc { width: 96px; height: 96px; }
+  .app-row.uc .app-tile.uc-icon-tile { background: #fff; padding: 14px; }
+  .app-row.uc .app-tile.uc-icon-tile img { width: 100%; max-width: 104px; max-height: none; height: auto; }
