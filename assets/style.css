@@ -510,3 +510,11 @@
   .ct-media .ct-apps a.tile-uc { width: 96px; height: 96px; }
   .app-row.uc .app-tile.uc-icon-tile { background: #fff; padding: 14px; }
   .app-row.uc .app-tile.uc-icon-tile img { width: 100%; max-width: 104px; max-height: none; height: auto; }
+  /* one icon style for both apps: same size, same rounded square */
+  img.app-icon { display: block; width: 104px; height: 104px; border-radius: 0; }
+  .app-row .app-tile.icon-tile { background: #fff !important; padding: 14px; }
+  .app-row .app-tile.icon-tile img.app-icon { max-height: none; max-width: none; }
+  img.app-icon.cover-icon { width: 96px; height: 96px; margin-bottom: 18px; }
+  .ct-media .ct-apps a.icon-link { width: 96px !important; height: 96px !important; padding: 0 !important; background: transparent !important; border-radius: 0; }
+  .ct-media .ct-apps a.icon-link img.app-icon { width: 96px; height: 96px; max-height: none !important; }
+  @media (max-width: 860px) { .app-row .app-tile.icon-tile img.app-icon { width: 72px; height: 72px; } }
