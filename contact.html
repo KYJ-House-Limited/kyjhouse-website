@@ -50,7 +50,7 @@
         <label><span>Your email <i>*</i></span><input name="email" type="email" required autocomplete="email"></label>
         <label><span>I am a <i>*</i></span><select name="who" required><option value="" disabled selected>Select an option</option><option>Investor</option><option>University</option><option>Partner or employer</option><option>Press</option><option>Other</option></select></label>
         <label><span>Your message <i>*</i></span><textarea name="message" rows="6" required></textarea></label>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="ct-hp" aria-hidden="true">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="ct-hp" aria-hidden="true">
         <p class="ct-err" id="ct-err" hidden></p>
         <button type="submit" class="ct-submit" id="ct-btn">Submit</button>
       </form>
@@ -64,22 +64,15 @@
   var f = document.getElementById('ct-form'), btn = document.getElementById('ct-btn'), err = document.getElementById('ct-err');
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (f._honey.value) return;
+    if (f.website.value) return;
     btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
-    var who = f.who.value;
-    fetch('https://formsubmit.co/ajax/kinyjohnston@kyjhouse.com', {
+    fetch('https://vqkhzpydmltzwtanvrkp.supabase.co/functions/v1/kyj-contact', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: '[KYJ House · ' + who + '] ' + f.subject_line.value,
-        _replyto: f.email.value,
-        _template: 'table',
-        _captcha: 'false',
-        Name: f.name.value, Email: f.email.value, 'I am a': who, Subject: f.subject_line.value, Message: f.message.value
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.name.value, email: f.email.value, who: f.who.value, subject: f.subject_line.value, message: f.message.value, website: f.website.value })
     }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && (d.success === true || d.success === 'true')) { f.hidden = true; document.getElementById('ct-sent').hidden = false; }
-      else throw new Error('fail');
+      if (d && d.success) { f.hidden = true; document.getElementById('ct-sent').hidden = false; }
+      else throw new Error((d && d.error) || 'fail');
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'Submit';
       err.textContent = 'Sorry, your message could not be sent. Please email kinyjohnston@kyjhouse.com instead.'; err.hidden = false;
