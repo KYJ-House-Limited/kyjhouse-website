@@ -507,7 +507,6 @@
   .app-row.th .app-tile.th-icon-tile img { width: 100%; max-width: 104px; max-height: none; height: auto; }
   .ct-media .ct-apps a.tile-th.th-icon { background: transparent; padding: 0 !important; width: 96px; height: 96px; }
   .ct-media .ct-apps a.tile-th.th-icon img { max-height: none !important; width: 96px; height: 96px; }
-  .ct-media .ct-apps a.tile-uc { width: 96px; height: 96px; }
   .app-row.uc .app-tile.uc-icon-tile { background: #fff; padding: 14px; }
   .app-row.uc .app-tile.uc-icon-tile img { width: 100%; max-width: 104px; max-height: none; height: auto; }
   /* one icon style for both apps: same size, same rounded square */
